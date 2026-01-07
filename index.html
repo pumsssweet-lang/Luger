@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CECYTEM Cuautitlán</title>
+
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:#0f1a0f url('FondoMenu.jpg') center/cover no-repeat;
+  color:#d8e3d8;
+  font-family:'UnifrakturCook', Georgia, serif;
+  text-align:center;
+}
+
+/* HEADER */
+header{
+  background:#112411;
+  padding:25px 0;
+  font-size:2em;
+  box-shadow:0 4px 10px #000;
+}
+
+/* LOGIN OVERLAY */
+#loginOverlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+#loginBox{
+  background:#1b2b1b;
+  padding:35px;
+  border-radius:15px;
+  width:350px;
+  box-shadow:0 0 25px #000;
+}
+
+#loginBox input,
+#loginBox select{
+  width:90%;
+  padding:12px;
+  margin:12px 0;
+  border-radius:10px;
+  border:2px solid #3b5b3b;
+  background:#0f1a0f;
+  color:#e6f1e6;
+  font-family:'UnifrakturCook', Georgia, serif;
+}
+
+#loginBox button{
+  margin-top:15px;
+  padding:12px 30px;
+  font-size:1.2em;
+  border-radius:10px;
+  background:#264026;
+  color:#e6f1e6;
+  border:2px solid #3b5b3b;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#loginBox button:hover{
+  background:#345a34;
+  transform:scale(1.05);
+}
+
+/* SECCIONES */
+section{
+  margin:30px auto;
+  max-width:900px;
+  background:rgba(27,43,27,0.95);
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 0 20px #000;
+}
+
+.menu-btn{
+  display:block;
+  width:80%;
+  margin:15px auto;
+  padding:15px;
+  font-size:1.2em;
+  background:#264026;
+  color:#e6f1e6;
+  border:2px solid #3b5b3b;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+  font-family:'UnifrakturCook', Georgia, serif;
+}
+
+.menu-btn:hover{
+  background:#345a34;
+  transform:scale(1.03);
+}
+
+footer{
+  background:#112411;
+  padding:12px;
+  font-size:0.7em;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginOverlay">
+  <div id="loginBox">
+    <h2>Ingreso al Sistema</h2>
+    <input type="text" id="nombre" placeholder="Nombre del alumno">
+    <select id="semestre">
+      <option value="">Selecciona semestre</option>
+      <option>1</option><option>2</option><option>3</option>
+      <option>4</option><option>5</option><option>6</option>
+    </select>
+    <button onclick="ingresar()">Entrar</button>
+  </div>
+</div>
+
+<header>
+  <img src="LOGUITO.png" style="height:60px;vertical-align:middle;margin-right:15px;">
+  CECYTEM CUAUTITLÁN
+</header>
+
+<section>
+  <h2>Materias</h2>
+  <button class="menu-btn" onclick="location.href='Matematicas.html'">Matemáticas</button>
+  <button class="menu-btn" onclick="location.href='Humanidades.html'">Humanidades</button>
+  <button class="menu-btn" onclick="location.href='Cultura.html'">Cultura Digital</button>
+  <button class="menu-btn" onclick="location.href='Codifica.html'">Codifica Software</button>
+  <button class="menu-btn" onclick="location.href='Recursos.html'">Recursos Socioemocionales</button>
+</section>
+
+<footer>
+© 2025 CECYTEM – Plantel Cuautitlán
+</footer>
+
+<script>
+function ingresar(){
+  const nombre=document.getElementById("nombre").value.trim();
+  const semestre=document.getElementById("semestre").value;
+
+  if(nombre==="" || semestre===""){
+    alert("Completa todos los campos");
+    return;
+  }
+
+  document.getElementById("loginOverlay").style.display="none";
+}
+</script>
+
+</body>
+</html>

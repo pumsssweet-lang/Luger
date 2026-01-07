@@ -1,0 +1,233 @@
+<html>
+<head>
+<title>Recursos Socioemocionales</title>
+<style>
+:root{
+  --verde-menu:#14532d;
+  --verde-fondo:#166534;
+  --verde-seccion:#15803d;
+  --verde-acento:#22c55e;
+  --blanco:#ffffff;
+}
+
+/* RESET */
+*{
+  box-sizing:border-box;
+}
+html, body{
+  margin:0;
+  padding:0;
+  height:100%;
+}
+body{
+  font-family:"Times New Roman", Georgia, serif;
+  background:var(--verde-fondo);
+  color:var(--blanco);
+}
+
+/* LAYOUT */
+.layout{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:100vh;
+  width:100vw;
+}
+
+/* SIDEBAR */
+.sidebar{
+  background:var(--verde-menu);
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  border-right:3px solid #052e16;
+}
+
+.sidebar h1{
+  font-family:"Old English Text MT","Blackletter",serif;
+  font-size:1.4rem;
+  padding:20px;
+  margin:0;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+.nav{
+  padding:12px;
+  overflow-y:auto;
+}
+
+.nav a{
+  display:block;
+  text-decoration:none;
+  color:var(--blanco);
+  padding:10px 14px;
+  margin:6px 0;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.3);
+  transition:0.2s;
+}
+
+.nav a:hover{
+  background:rgba(255,255,255,0.15);
+  transform:translateX(3px);
+}
+
+/* MAIN */
+main{
+  padding:28px;
+  width:100%;
+}
+
+header h2{
+  font-family:"Old English Text MT","Blackletter",serif;
+  font-size:2rem;
+  margin:0 0 20px;
+}
+
+/* SECCIONES */
+section{
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:14px;
+  padding:18px;
+  margin:18px 0;
+}
+
+section h3{
+  font-family:"Old English Text MT","Blackletter",serif;
+  margin:0 0 10px;
+  border-bottom:1px solid rgba(255,255,255,0.25);
+  padding-bottom:6px;
+}
+
+section p{
+  line-height:1.6;
+}
+
+/* BOTONES */
+.btn{
+  display:inline-block;
+  background:var(--verde-acento);
+  color:#052e16;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:bold;
+  text-decoration:none;
+  margin-top:10px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  margin-top:40px;
+  opacity:0.8;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .layout{
+    grid-template-columns:1fr;
+  }
+  .sidebar{
+    position:relative;
+    height:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- MENU LATERAL -->
+<aside class="sidebar">
+  <h1>Recursos Socioemocionales</h1>
+  <nav class="nav">
+    <a href="#bandera">La bandera de lo que soy</a>
+    <a href="#monofobia">Monofobia</a>
+    <a href="#opinion">Lo que los demás piensan de mí</a>
+    <a href="#talentos">Talentos evidentes</a>
+    <a href="#proyecto">Proyecto de vida</a>
+    <a href="#inteligencia">Inteligencia social</a>
+  </nav>
+</aside>
+
+<!-- CONTENIDO -->
+<main>
+
+<header>
+  <h2>Recursos Socioemocionales</h2>
+</header>
+
+<section id="bandera">
+  <h3>La bandera de lo que soy</h3>
+  <p>
+    Actividad de autoconocimiento donde se representan valores, gustos,
+    fortalezas y aspectos importantes de la identidad personal.
+  </p>
+</section>
+
+<section id="monofobia">
+  <h3>Monofobia</h3>
+  <p>
+    Es el miedo a estar solo. Se relaciona con la dependencia emocional
+    y la necesidad de aceptación social.
+  </p>
+  <a class="btn" href="https://www.apollohospitals.com/es/diseases-and-conditions/monophobia-symptoms-causes-complication-and-treatment" target="_blank">
+    Más información
+  </a>
+</section>
+
+<section id="opinion">
+  <h3>Lo que los demás piensan de mí</h3>
+  <p>
+    Reflexión sobre la percepción social y cómo influye en la autoestima,
+    la conducta y la toma de decisiones personales.
+  </p>
+</section>
+
+<section id="talentos">
+  <h3>Talentos evidentes</h3>
+  <p>
+    Identificación de habilidades naturales que permiten desarrollar
+    confianza, propósito y crecimiento personal.
+  </p>
+</section>
+
+<section id="proyecto">
+  <h3>Proyecto de vida</h3>
+  <p>
+    Planeación de metas personales, académicas y profesionales para
+    orientar el futuro de forma consciente y responsable.
+  </p>
+</section>
+
+<section id="inteligencia">
+  <h3>Inteligencia social</h3>
+  <p>
+    Capacidad para relacionarse con otras personas de manera empática,
+    respetuosa y efectiva dentro de la sociedad.
+  </p>
+  <div class="video-box">
+    <!-- CAMBIA EL NOMBRE DEL ARCHIVO -->
+    <video controls>
+      <source src="Video.mp4" type="video/mp4">
+      Tu navegador no soporta videos.
+    </video>
+  </div>
+</section>
+
+<a class="btn" href="index.html">Volver al inicio</a>
+<a class="btn" href="CRecursos.html">Cuestionario</a>
+
+<footer>
+  <p>© 2025 — Recursos Socioemocionales</p>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>

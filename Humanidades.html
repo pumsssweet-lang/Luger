@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Humanidades</title>
+
+<!-- Fuente gótica -->
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== COLORES ===== */
+:root {
+  --bg: #061a14;
+  --panel: #0b2f24;
+  --menu: #041f18;
+  --accent: #34d399;
+  --accent-dark: #10b981;
+  --text: #e6f7f2;
+  --border: #115e59;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: "Times New Roman", Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== LAYOUT ===== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== MENU LATERAL ===== */
+aside {
+  width: 260px;
+  background: var(--menu);
+  padding: 20px;
+  border-right: 2px solid var(--border);
+}
+
+aside h2 {
+  font-family: 'UnifrakturCook', serif;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--panel);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+nav a:hover {
+  background: var(--accent-dark);
+  color: #022c22;
+}
+
+/* ===== CONTENIDO ===== */
+main {
+  flex: 1;
+  padding: 30px 40px;
+}
+
+/* ===== TITULO PRINCIPAL ===== */
+header h1 {
+  font-family: 'UnifrakturCook', serif;
+  font-size: 42px;
+  color: var(--accent);
+  margin-bottom: 30px;
+}
+
+/* ===== SECCIONES ===== */
+section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+section h3 {
+  font-family: 'UnifrakturCook', serif;
+  background: #064e3b;
+  padding: 16px 22px;
+  font-size: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.content {
+  padding: 20px 22px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* ===== LISTAS ===== */
+ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+li {
+  margin: 8px 0;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #022c22;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.btn:hover {
+  background: #6ee7b7;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #9ee6d7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  aside {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- MENU -->
+  <aside>
+    <h2>Humanidades</h2>
+    <nav>
+      <a href="#recursos">Recursos Socioemocionales</a>
+      <a href="#importancia">Importancia</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#apoyo">Apoyo emocional</a>
+      <a href="index.html">Inicio</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main>
+
+    <header>
+      <h1>Humanidades</h1>
+    </header>
+
+    <section id="recursos">
+      <h3>Recursos Socioemocionales</h3>
+      <div class="content">
+        <p>
+          Los recursos socioemocionales son herramientas que ayudan a las personas
+          a comprender, expresar y regular sus emociones, así como a relacionarse
+          de forma sana con los demás.
+        </p>
+        <p>
+          Estos recursos permiten enfrentar situaciones difíciles, tomar decisiones
+          responsables y desarrollar empatía dentro de la comunidad.
+        </p>
+      </div>
+    </section>
+
+    <section id="importancia">
+      <h3>Importancia</h3>
+      <div class="content">
+        <ul>
+          <li>Favorecen el bienestar emocional</li>
+          <li>Mejoran la convivencia social</li>
+          <li>Ayudan a resolver conflictos</li>
+          <li>Fortalecen la autoestima</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h3>Habilidades Socioemocionales</h3>
+      <div class="content">
+        <ul>
+          <li>Autoconocimiento</li>
+          <li>Autorregulación</li>
+          <li>Empatía</li>
+          <li>Trabajo en equipo</li>
+          <li>Toma de decisiones responsables</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="apoyo">
+      <h3>Apoyo Emocional</h3>
+      <div class="content">
+        <p>
+          El apoyo emocional es fundamental para el desarrollo integral del individuo.
+          Contar con redes de apoyo permite afrontar el estrés, la ansiedad y los retos
+          cotidianos de manera más saludable.
+        </p>
+
+        <a href="https://www.gob.mx/salud" target="_blank" class="btn">
+          Recursos oficiales
+        </a>
+        <a class="btn" href="CHuman.html">Cuestionario de Humanidades</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 · Humanidades · Recursos Socioemocionales
+    </footer>
+
+  </main>
+
+</div>
+
+</body>
+</html>

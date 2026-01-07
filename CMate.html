@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cuestionario de Matemáticas</title>
+
+<style>
+:root{
+  --verde-oscuro:#14532d;
+  --verde:#166534;
+  --verde-claro:#22c55e;
+  --blanco:#ffffff;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:"Times New Roman", Georgia, serif;
+  background:#f0fdf4;
+}
+
+/* HEADER */
+header{
+  background:var(--verde-oscuro);
+  color:var(--blanco);
+  text-align:center;
+  padding:25px;
+}
+
+header h1{
+  font-family:"Old English Text MT","Blackletter",serif;
+  font-size:2.2rem;
+  margin:0;
+}
+
+/* CONTENEDOR */
+.container{
+  max-width:900px;
+  margin:30px auto;
+  padding:20px;
+}
+
+/* PREGUNTAS */
+.question{
+  background:white;
+  border-left:6px solid var(--verde);
+  padding:18px;
+  margin-bottom:18px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.question h3{
+  font-family:"Old English Text MT","Blackletter",serif;
+  color:var(--verde-oscuro);
+  margin-top:0;
+}
+
+label{
+  display:block;
+  margin:8px 0;
+  cursor:pointer;
+}
+
+/* BOTONES */
+button, .btn-volver{
+  background:var(--verde-claro);
+  color:#052e16;
+  border:none;
+  padding:12px 22px;
+  font-size:16px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  margin:10px;
+  transition:0.3s;
+}
+
+button:hover, .btn-volver:hover{
+  transform:scale(1.08);
+  background:#16a34a;
+}
+
+/* RESULTADO */
+#resultado{
+  font-size:22px;
+  font-weight:bold;
+  margin-top:20px;
+  color:var(--verde-oscuro);
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Cuestionario de Matemáticas</h1>
+  <p>Selecciona la respuesta correcta</p>
+</header>
+
+<div class="container" id="quiz"></div>
+
+<div class="container" style="text-align:center;">
+  <button id="btnCalificar">Calificar</button>
+  <a href="Mate.html" class="btn-volver">Volver</a>
+  <div id="resultado"></div>
+</div>
+
+<script>
+/* ===== PREGUNTAS ===== */
+const preguntas = [
+  { q:"¿Qué estudia la estadística?", o:["Datos","Ecuaciones","Gráficas","Ángulos"], a:0 },
+  { q:"La estadística descriptiva se encarga de:", o:["Predecir","Resumir datos","Inferir","Simular"], a:1 },
+  { q:"La estadística inferencial sirve para:", o:["Organizar","Representar","Sacar conclusiones","Ordenar"], a:2 },
+  { q:"Primer paso del proceso estadístico:", o:["Analizar","Concluir","Plantear pregunta","Graficar"], a:2 },
+  { q:"La variabilidad indica:", o:["Promedio","Cambios en datos","Moda","Error"], a:1 },
+  { q:"Mayor variabilidad implica:", o:["Más certeza","Menos datos","Mayor incertidumbre","Orden"], a:2 },
+  { q:"Equiprobabilidad significa:", o:["Probabilidad cero","Resultados iguales","Evento imposible","Error"], a:1 },
+  { q:"La hipótesis nula se representa como:", o:["H1","H0","μ","P"], a:1 },
+  { q:"La probabilidad va de:", o:["-1 a 1","0 a 1","1 a 100","0 a 100"], a:1 },
+  { q:"La frecuencia relativa se aproxima a:", o:["Media","Moda","Probabilidad","Rango"], a:2 },
+  { q:"La simulación se usa para:", o:["Clasificar","Estimar probabilidades","Ordenar","Medir"], a:1 },
+  { q:"Principio aditivo se usa en eventos:", o:["Dependientes","Excluyentes","Ordenados","Repetidos"], a:1 },
+  { q:"En combinaciones:", o:["Importa el orden","No importa el orden","Siempre se repite","Es permutación"], a:1 },
+  { q:"El Teorema de Bayes actualiza:", o:["Datos","Hipótesis","Gráficas","Tablas"], a:1 },
+  { q:"Las gráficas de barras representan datos:", o:["Continuos","Numéricos","Cualitativos","Aleatorios"], a:2 },
+  { q:"Una variable nominal:", o:["Tiene orden","No tiene orden","Es numérica","Es continua"], a:1 },
+  { q:"Tablas de contingencia relacionan:", o:["Dos variables","Dos medias","Dos rangos","Dos gráficas"], a:0 },
+  { q:"Un valor atípico afecta más a la:", o:["Moda","Mediana","Media","Frecuencia"], a:2 },
+  { q:"La paradoja de Simpson ocurre por:", o:["Error","Azar","Variable de confusión","Fórmula"], a:2 },
+  { q:"El factorial de 0 es:", o:["0","1","Indefinido","-1"], a:1 }
+];
+
+/* ===== CARGAR PREGUNTAS ===== */
+const quiz = document.getElementById("quiz");
+
+preguntas.forEach((p, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+
+  let contenido = `<h3>${i + 1}. ${p.q}</h3>`;
+  p.o.forEach((op, j) => {
+    contenido += `
+      <label>
+        <input type="radio" name="q${i}" value="${j}">
+        ${op}
+      </label>`;
+  });
+
+  div.innerHTML = contenido;
+  quiz.appendChild(div);
+});
+
+/* ===== CALIFICAR ===== */
+document.getElementById("btnCalificar").addEventListener("click", () => {
+  let puntaje = 0;
+
+  preguntas.forEach((p, i) => {
+    const r = document.querySelector(`input[name="q${i}"]:checked`);
+    if (r && Number(r.value) === p.a) puntaje++;
+  });
+
+  document.getElementById("resultado").textContent =
+    `Obtuviste ${puntaje} de ${preguntas.length} respuestas correctas`;
+});
+</script>
+
+</body>
+</html>

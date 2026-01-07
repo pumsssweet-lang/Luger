@@ -1,0 +1,287 @@
+<html>
+<head>
+<title>Matemáticas</title>
+
+<style>
+:root{
+  --verde-menu:#14532d;
+  --verde-fondo:#166534;
+  --verde-seccion:#15803d;
+  --verde-acento:#22c55e;
+  --blanco:#ffffff;
+}
+
+/* RESET */
+*{ box-sizing:border-box; }
+html,body{
+  margin:0;
+  padding:0;
+}
+body{
+  font-family:"Times New Roman", Georgia, serif;
+  background:var(--verde-fondo);
+  color:var(--blanco);
+}
+
+/* LAYOUT */
+.layout{
+  display:grid;
+  grid-template-columns:270px 1fr;
+  min-height:100vh;
+  width:100vw;
+}
+
+/* SIDEBAR */
+.sidebar{
+  background:var(--verde-menu);
+  position:sticky;
+  top:0;
+  height:100vh;
+  border-right:3px solid #052e16;
+  overflow-y:auto;
+}
+.sidebar h1{
+  font-family:"Old English Text MT","Blackletter",serif;
+  margin:0;
+  padding:20px;
+  font-size:1.4rem;
+  border-bottom:1px solid rgba(255,255,255,0.25);
+}
+.nav a{
+  display:block;
+  margin:6px 12px;
+  padding:10px 14px;
+  text-decoration:none;
+  color:var(--blanco);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:8px;
+  transition:0.2s;
+}
+.nav a:hover{
+  background:rgba(255,255,255,0.15);
+  transform:translateX(3px);
+}
+
+/* MAIN */
+main{
+  padding:28px;
+}
+header h2{
+  font-family:"Old English Text MT","Blackletter",serif;
+  font-size:2rem;
+  margin-bottom:20px;
+}
+
+/* SECCIONES */
+section{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:14px;
+  padding:18px;
+  margin:18px 0;
+}
+section h3{
+  font-family:"Old English Text MT","Blackletter",serif;
+  margin:0 0 10px;
+  border-bottom:1px solid rgba(255,255,255,0.25);
+  padding-bottom:6px;
+}
+section p, li{
+  line-height:1.6;
+}
+ul{ padding-left:18px; }
+
+/* VIDEO */
+.video{
+  margin-top:10px;
+}
+.video img{
+  width:50%;
+  border-radius:10px;
+}
+
+/* BOTONES */
+.btn{
+  display:inline-block;
+  margin:12px 8px 0 0;
+  background:var(--verde-acento);
+  color:#052e16;
+  padding:10px 16px;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  margin-top:40px;
+  opacity:0.85;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .layout{ grid-template-columns:1fr; }
+  .sidebar{ position:relative; height:auto; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- MENU -->
+<aside class="sidebar">
+  <h1>Matemáticas</h1>
+  <nav class="nav">
+    <a href="#estadistica">Estadística</a>
+    <a href="#incertidumbre">Incertidumbre</a>
+    <a href="#equiprobabilidad">Equiprobabilidad</a>
+    <a href="#conteo">Técnica de conteo</a>
+    <a href="#bayes">Teorema de Bayes</a>
+    <a href="#graficas">Gráficas</a>
+    <a href="#categoricas">Variables categóricas</a>
+    <a href="#contingencia">Tablas de contingencia</a>
+    <a href="#cuantitativas">Variables cuantitativas</a>
+    <a href="#atipicos">Valores atípicos</a>
+    <a href="#simpson">Paradoja de Simpson</a>
+    <a href="#muestreo">Muestreo</a>
+    <a href="#frecuencia">Tabla de frecuencia</a>
+    <a href="#condicional">Probabilidad condicional</a>
+    <a href="#factorial">Factorial</a>
+    <a href="#producto">Regla de producto</a>
+  </nav>
+</aside>
+
+<!-- CONTENIDO -->
+<main>
+
+<header>
+  <h2>Temario de Matemáticas</h2>
+</header>
+
+<section id="estadistica">
+<h3>Estadística</h3>
+<p>La estadística estudia cómo recolectar, organizar, analizar e interpretar datos.</p>
+<ul>
+<li>Descriptiva</li>
+<li>Inferencial</li>
+</ul>
+<div class="video">
+<a href="https://youtu.be/Xq3thcQqwbc" target="_blank">
+<img src="https://img.youtube.com/vi/Xq3thcQqwbc/hqdefault.jpg">
+</a>
+</div>
+</section>
+
+<section id="incertidumbre">
+<h3>Incertidumbre y variabilidad</h3>
+<p>Describe cómo cambian los datos y los límites para predecirlos.</p>
+<div class="video">
+<a href="https://youtu.be/wn0wbWIFOPc" target="_blank">
+<img src="https://img.youtube.com/vi/wn0wbWIFOPc/hqdefault.jpg">
+</a>
+</div>
+</section>
+
+<section id="equiprobabilidad">
+<h3>Equiprobabilidad, hipótesis, probabilidad, frecuencia y simulación</h3>
+<p>Conceptos base del análisis probabilístico.</p>
+</section>
+
+<section id="conteo">
+<h3>Técnica de conteo</h3>
+<p>Permite calcular el número de resultados posibles.</p>
+<div class="video">
+<a href="https://youtu.be/3RAvqpEvYFw" target="_blank">
+<img src="https://img.youtube.com/vi/3RAvqpEvYFw/hqdefault.jpg">
+</a>
+</div>
+</section>
+
+<section id="bayes">
+<h3>Teorema de Bayes</h3>
+<p>Actualiza probabilidades con nueva información.</p>
+<div class="video">
+<a href="https://youtu.be/bDfCURXoKkU" target="_blank">
+<img src="https://img.youtube.com/vi/bDfCURXoKkU/hqdefault.jpg">
+</a>
+</div>
+</section>
+
+<section id="graficas">
+<h3>Análisis de gráficas</h3>
+<p>Interpretación de datos visuales.</p>
+</section>
+
+<section id="categoricas">
+<h3>Variables categóricas</h3>
+<p>Clasifican datos en categorías.</p>
+</section>
+
+<section id="contingencia">
+<h3>Tablas de contingencia</h3>
+<p>Relacionan dos variables categóricas.</p>
+</section>
+
+<section id="cuantitativas">
+<h3>Variables cuantitativas</h3>
+<div class="video">
+<a href="https://youtu.be/nCszHELuwxk" target="_blank">
+<img src="https://img.youtube.com/vi/nCszHELuwxk/hqdefault.jpg">
+</a>
+</div>
+</section>
+
+<section id="atipicos">
+<h3>Valores atípicos</h3>
+<p>Datos extremos que afectan resultados.</p>
+</section>
+
+<section id="simpson">
+<h3>Paradoja de Simpson</h3>
+<p>Tendencias que cambian al agrupar datos.</p>
+</section>
+
+<section id="muestreo">
+<h3>Muestreo y aleatoriedad</h3>
+<p>Técnicas para seleccionar datos.</p>
+</section>
+
+<section id="frecuencia">
+<h3>Tabla de frecuencia</h3>
+<p>Organiza datos estadísticos.</p>
+</section>
+
+<section id="condicional">
+<h3>Probabilidad condicional</h3>
+<div class="video">
+<a href="https://youtu.be/pko0dqQidnI" target="_blank">
+<img src="https://img.youtube.com/vi/pko0dqQidnI/hqdefault.jpg">
+</a>
+</div>
+</section>
+
+<section id="factorial">
+<h3>Factorial</h3>
+<p>Producto de números enteros.</p>
+</section>
+
+<section id="producto">
+<h3>Regla de producto</h3>
+<p>Multiplicación de opciones sucesivas.</p>
+
+<a class="btn" href="CMate.html">Cuestionario de Matemáticas</a>
+<a class="btn" href="index.html">Volver al inicio</a>
+</section>
+
+<footer>
+<p>© 2025 — Matemáticas</p>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
